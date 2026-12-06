@@ -28,3 +28,4 @@
 /vendor/sebastian/version/
 /vendor/sebastian/version-requirement/
 /vendor/staabm/side-effects-detector/
+.idea
