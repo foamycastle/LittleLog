@@ -29,3 +29,6 @@
 /vendor/sebastian/version-requirement/
 /vendor/staabm/side-effects-detector/
 .idea
+# PHPUnit
+/.phpunit.cache/
+/phpunit.xml

@@ -100,15 +100,15 @@ class FileStorage extends LogStorage
                     throw new LogWriteException("Partial write detected");
                 }
 
-                //unlock the file
             } else {
                 //obtaining a file lock failed
                 throw new LogWriteException("Unable to obtain file lock to write log entry: flock() failed");
             }
         }catch (LogWriteException $e){
-            throw new LogWriteException("Unable to obtain file lock to write log entry: fwrite() failed", 0x05, $e);
+            throw new LogWriteException($e->getMessage(), $e->getCode(), $e);
         }
         finally{
+            //unlock the file
             flock($this->handle, LOCK_UN);
         }
 
