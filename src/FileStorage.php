@@ -105,7 +105,10 @@ class FileStorage extends LogStorage
                 //obtaining a file lock failed
                 throw new LogWriteException("Unable to obtain file lock to write log entry: flock() failed");
             }
-        }finally{
+        }catch (LogWriteException $e){
+            throw new LogWriteException("Unable to obtain file lock to write log entry: fwrite() failed", 0x05, $e);
+        }
+        finally{
             flock($this->handle, LOCK_UN);
         }
 
